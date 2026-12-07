@@ -32,6 +32,7 @@ Este archivo es el contexto de trabajo: mantenerlo al día cuando cambie algo im
 - `favicon.svg`: ícono propio.
 - `tests/`: `calculos.test.mjs` (node), `datos-simulados.js` (Firebase en memoria) y `prueba-ui.mjs` (Playwright).
 - No hay build, ni npm, ni dependencias locales.
+- **Versión en los enlaces:** `index.html` carga `style.css?v=N` y `app.js?v=N` para que los navegadores (sobre todo en celular) no sigan usando una copia vieja. Al cambiar estilos o interfaz, subir N.
 
 ## Modelo de datos (Firestore)
 
