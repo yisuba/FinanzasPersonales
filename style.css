@@ -277,7 +277,9 @@ main { min-width: 0; }
 .kpi-etq { color: var(--muted); font-size: 14px; }
 .kpi-valor { font-size: 24px; font-variant-numeric: tabular-nums; }
 
-.general-tablas { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.general-tablas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px; align-items: start; }
+/* La tabla de Control es angosta: su texto puede bajar de línea para no salirse de la ventana */
+.bloque-control .tabla th, .bloque-control .tabla td { white-space: normal; }
 
 .vacio { background: var(--field); border: 2px solid var(--acento); padding: 12px; margin-bottom: 16px; }
 .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
