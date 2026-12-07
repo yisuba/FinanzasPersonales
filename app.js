@@ -19,7 +19,7 @@ const datos = { gastos: [], ingresos: [], periodos: [], listas: [], prefs: {} };
 const cargado = { gastos: false, ingresos: false, periodos: false, listas: false };
 let uid = null;
 let unsubs = [];
-let tema = leerLocal(LOCAL.tema, "claro") === "oscuro" ? "oscuro" : "claro";
+let tema = leerLocal(LOCAL.tema, "oscuro") === "claro" ? "claro" : "oscuro";
 const VISTAS = ["general", "gastos", "ingresos", "resumen", "config"];
 let vista = VISTAS.includes(leerLocal(LOCAL.vista, "")) ? leerLocal(LOCAL.vista, "") : "general";
 let periodoGeneral = leerLocal(LOCAL.periodo, "");
@@ -641,6 +641,12 @@ function limpiar() {
 
 document.querySelectorAll(".pestana").forEach(b => b.addEventListener("click", () => cambiarVista(b.dataset.vista)));
 $("titulo-app").addEventListener("click", () => cambiarVista("general"));
+// "Anotar gasto": abre Gastos y deja el foco en la fila para agregar
+$("btn-anotar").addEventListener("click", () => {
+  cambiarVista("gastos");
+  const campo = document.querySelector("#tf-gastos .fila-nueva select, #tf-gastos .fila-nueva .celda");
+  if (campo) { campo.scrollIntoView({ block: "center" }); campo.focus(); }
+});
 $("sel-periodo-general").addEventListener("change", e => { periodoGeneral = e.target.value; guardarLocal(LOCAL.periodo, periodoGeneral); render(); });
 for (const tipo of ["gastos", "ingresos"]) {
   $("sel-filtro-" + tipo).addEventListener("change", e => { filtros[tipo] = e.target.value; guardarLocal(LOCAL.filtro + tipo, e.target.value); render(); });

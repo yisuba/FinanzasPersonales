@@ -21,14 +21,14 @@ Este archivo es el contexto de trabajo: mantenerlo al día cuando cambie algo im
 
 ## Archivos
 
-- `index.html`: estructura. Cabecera, pestañas tipo hoja de cálculo (`.pestana[data-vista]`), una `section.vista` por pestaña (`#v-general`, `#v-gastos`, `#v-ingresos`, `#v-resumen`, `#v-config`) y los diálogos (`dlg-confirmar`, `dlg-periodo`, `dlg-importar`). Un script en `<head>` aplica el tema guardado antes de pintar.
+- `index.html`: estructura. Cabecera (barra de pantalla), menú de secciones (`.pestana[data-vista]` y `#btn-anotar`), una `section.vista` por pestaña (`#v-general`, `#v-gastos`, `#v-ingresos`, `#v-resumen`, `#v-config`) y los diálogos (`dlg-confirmar`, `dlg-periodo`, `dlg-importar`). Un script en `<head>` aplica el tema guardado antes de pintar.
 - `app.js`: interfaz (render de cada pestaña, celdas editables, importación, papelera, tema, sesión). Módulo ES.
 - `datos.js`: única capa que habla con Firebase (`crear`, `actualizar`, `borrar`, `escuchar`, `escucharPrefs`, `guardarPrefs`, `idNuevo`, `escribirVarios`, sesión). Firebase se carga desde gstatic.com, versión en la constante `V`.
 - `calculos.js`: lógica pura (asignación de períodos, resúmenes, formatos). Sin DOM ni Firebase: se prueba con `node --test`.
 - `excel.js`: importar desde la planilla (v1.04 o el boceto original) y exportar el respaldo. SheetJS se carga desde `cdn.sheetjs.com` solo al usarlo.
 - `firebase-config.js`: configuración web del proyecto de Firebase (pública).
 - `firestore.rules`: copia de referencia de las reglas publicadas en la consola.
-- `style.css`: estilos. Colores en variables CSS en `:root` (claro) y `[data-tema="oscuro"]`. Bajo 760 px, KPIs en dos columnas y tablas con desplazamiento horizontal.
+- `style.css`: estilos de ventanas retro. Colores en variables CSS en `:root`/`[data-tema="oscuro"]` (oscuro, por defecto) y `[data-tema="claro"]`. Bajo 760 px, secciones en barra inferior, KPIs en dos columnas y tablas con desplazamiento horizontal.
 - `favicon.svg`: ícono propio.
 - `tests/`: `calculos.test.mjs` (node), `datos-simulados.js` (Firebase en memoria) y `prueba-ui.mjs` (Playwright).
 - No hay build, ni npm, ni dependencias locales.
@@ -47,7 +47,9 @@ Reglas (publicadas en la consola; copia en `firestore.rules`): solo el correo de
 
 ## Decisiones tomadas
 
-- **Aspecto de planilla:** pestañas como hojas, con el color de cada hoja del Excel (General verde, Gastos rojo, Ingresos azul, Resumen morado, Configuración café). Títulos en verde y mayúsculas, subtítulo gris y una fila de separación antes de las tablas (como en la v1.04). Tema claro por defecto; modo oscuro en Configuración (se guarda en `ajustes/prefs` y en `localStorage`).
+- **Estilo de ventanas retro** (dic 2026, reemplaza el aspecto de planilla con colores por hoja): cada pestaña es una ventana con barra de título, bordes de 2 px, esquinas rectas y sombra dura; fuente Share Tech Mono (Google Fonts). Oscuro por defecto con los morados de Escritorio 95 (bisel, barra de título con degradado #4A1F80 a #7A4BBE, acento lila #C9A8FF). Claro con los colores "Platino" de Retro NUEVO (fondo gris con puntos, ventanas blancas, bordes negros, barras de título a rayas). Se descartó la paleta Amiga Workbench. El tema se cambia en Configuración (se guarda en `ajustes/prefs` y en `localStorage`).
+- **Secciones:** en computador, ventana "Secciones" a la izquierda con íconos SVG y botón "Anotar gasto"; en celular (bajo 760 px), barra inferior fija con General, Gastos, Anotar, Ingresos, Resumen y Ajustes. "Anotar" abre Gastos con el foco en la fila para agregar.
+- **Selección invertida** (fondo con el color del texto): sección activa, período elegido y la fila que se está editando.
 - **Celdas editables:** cada celda es un `input`/`select` sin borde; se guarda al salir del campo o con Enter; Esc cancela. La última fila (amarilla) agrega; conserva la fecha para registrar varios gastos del mismo día. Al redibujar por cambios de Firestore se conserva el foco y lo escrito (`capturarFoco`/`restaurarFoco`).
 - **Montos:** se muestran `2.800` en celdas y `$2.800` en totales; los negativos con signo menos (`-$85.512`), nunca entre paréntesis. Al editar se ve el número sin puntos.
 - **Períodos por intervalo** (por ejemplo, 26 mar a 30 abr). Sin año en el nombre salvo que se repita. Se avisa si dos períodos se superponen; el diálogo de nuevo período no deja crear uno superpuesto.

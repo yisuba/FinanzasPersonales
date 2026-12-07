@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="es" data-tema="claro">
+<html lang="es" data-tema="oscuro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Finanzas personales</title>
   <script>
-    // Aplica el tema guardado en este dispositivo antes de pintar la página (evita parpadeo)
-    try { document.documentElement.dataset.tema = localStorage.getItem("finanzas-tema") === "oscuro" ? "oscuro" : "claro"; }
-    catch (e) { document.documentElement.dataset.tema = "claro"; }
+    // Aplica el tema guardado en este dispositivo antes de pintar la página (evita parpadeo). Oscuro por defecto.
+    try { document.documentElement.dataset.tema = localStorage.getItem("finanzas-tema") === "claro" ? "claro" : "oscuro"; }
+    catch (e) { document.documentElement.dataset.tema = "oscuro"; }
   </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,19 +34,20 @@
   </section>
 
   <div id="pantalla-app" hidden>
-    <!-- Pestañas como las hojas de la planilla -->
-    <nav class="pestanas" aria-label="Hojas">
-      <button type="button" class="pestana" data-vista="general" style="--hoja: var(--verde)">General</button>
-      <button type="button" class="pestana" data-vista="gastos" style="--hoja: var(--rojo)">Gastos</button>
-      <button type="button" class="pestana" data-vista="ingresos" style="--hoja: var(--azul)">Ingresos</button>
-      <button type="button" class="pestana" data-vista="resumen" style="--hoja: var(--morado)">Resumen</button>
-      <button type="button" class="pestana" data-vista="config" style="--hoja: var(--cafe)">Configuración</button>
+    <!-- Secciones: ventana lateral en computador, barra inferior en celular -->
+    <nav class="pestanas" aria-label="Secciones">
+      <button type="button" id="btn-anotar" class="anotar"><svg class="icono" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg><span class="etq-larga">Anotar gasto</span><span class="etq-corta">Anotar</span></button>
+      <button type="button" class="pestana" data-vista="general"><svg class="icono" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg>General</button>
+      <button type="button" class="pestana" data-vista="gastos"><svg class="icono" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>Gastos</button>
+      <button type="button" class="pestana" data-vista="ingresos"><svg class="icono" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V5M4 9l4-4 4 4M2 2h12"/></svg>Ingresos</button>
+      <button type="button" class="pestana" data-vista="resumen"><svg class="icono" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14V8h3v6M6.5 14V4h3v10M11 14V6h3v8"/></svg>Resumen</button>
+      <button type="button" class="pestana" data-vista="config"><svg class="icono" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h10M6 2v4M10 6v4M5 10v4"/></svg><span class="etq-larga">Configuración</span><span class="etq-corta">Ajustes</span></button>
     </nav>
 
     <main>
       <!-- GENERAL -->
       <section id="v-general" class="vista" hidden>
-        <h2 class="titulo-hoja">Tablero general</h2>
+        <h2 class="titulo-hoja"><span>Tablero general</span></h2>
         <p class="nota">Elige el período: todo el resumen se recalcula para ese período.</p>
         <div class="espacio"></div>
 
@@ -96,7 +100,7 @@
 
       <!-- GASTOS -->
       <section id="v-gastos" class="vista" hidden>
-        <h2 class="titulo-hoja">Registro de gastos</h2>
+        <h2 class="titulo-hoja"><span>Registro de gastos</span></h2>
         <p class="nota">Un gasto por fila. Toca una celda para editarla; la última fila sirve para agregar. El período se calcula solo.</p>
         <div class="espacio"></div>
         <div class="fila-control">
@@ -119,7 +123,7 @@
 
       <!-- INGRESOS -->
       <section id="v-ingresos" class="vista" hidden>
-        <h2 class="titulo-hoja">Registro de ingresos</h2>
+        <h2 class="titulo-hoja"><span>Registro de ingresos</span></h2>
         <p class="nota">Un ingreso por fila. Toca una celda para editarla; la última fila sirve para agregar.</p>
         <div class="espacio"></div>
         <div class="fila-control">
@@ -142,7 +146,7 @@
 
       <!-- RESUMEN -->
       <section id="v-resumen" class="vista" hidden>
-        <h2 class="titulo-hoja">Resumen</h2>
+        <h2 class="titulo-hoja"><span>Resumen</span></h2>
         <p class="nota">Arriba, totales por período. Abajo, el porcentaje del gasto de cada período dedicado a cada categoría.</p>
         <div class="espacio"></div>
         <h3 class="subtitulo txt-verde">Mensual</h3>
@@ -164,7 +168,7 @@
 
       <!-- CONFIGURACIÓN -->
       <section id="v-config" class="vista" hidden>
-        <h2 class="titulo-hoja">Configuración</h2>
+        <h2 class="titulo-hoja"><span>Configuración</span></h2>
         <p class="nota">Períodos, listas de los desplegables, importación, respaldo y papelera.</p>
         <div class="espacio"></div>
 
